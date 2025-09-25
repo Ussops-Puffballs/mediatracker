@@ -37,3 +37,8 @@ externalPort = 80
 [[ports]]
 localPort = 45031
 externalPort = 3000
+
+[deployment]
+deploymentTarget = "vm"
+run = ["bash", "-c", "cd src && export DEBUG=False && python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn --bind=0.0.0.0:5000 --workers=4 --access-logfile=- --error-logfile=- config.wsgi:application"]
+build = ["python", "-m", "pip", "install", "-r", "requirements.txt"]
